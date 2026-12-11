@@ -1,0 +1,152 @@
+/* When the Mountain Calls — cold stone, warm torchlight. */
+:root {
+  --bg: #0d0f14;
+  --panel: #151924;
+  --ink: #d8d3c3;
+  --dim: #6b7280;
+  --accent: #e8a33d;
+  --green: #7fb069;
+  --red: #d64545;
+  --blue: #6aa9d8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+}
+
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 6px; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #2a2f3d;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.title { font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #f0e6cc; }
+.title .sub { font-size: 12px; font-weight: normal; letter-spacing: 0; color: var(--dim); }
+.topstats { font-size: 13px; color: var(--accent); display: flex; gap: 18px; }
+
+.layout { display: flex; gap: 12px; align-items: flex-start; }
+.mapwrap { flex: 0 1 auto; min-width: 0; }
+.side { flex: 1 1 auto; min-width: 300px; display: flex; flex-direction: column; gap: 8px; }
+
+#map {
+  margin: 0;
+  font-size: 13px;
+  line-height: 15px;
+  letter-spacing: 0;
+  background: #0a0c10;
+  border: 1px solid #2a2f3d;
+  padding: 6px 8px;
+  white-space: pre;
+}
+
+#map span { display: inline-block; width: 7.8px; text-align: center; }
+
+/* Terrain and actors. */
+.t-wall { color: #565d6b; }
+.t-floor { color: #8a8f98; }
+.t-tree { color: #4d7a4d; }
+.t-peak { color: #9aa3b2; }
+.t-chasm { color: #3f6d8e; background: #12202c; }
+.t-boulder { color: #a8a29a; }
+.t-ice { color: #9fd8e8; background: #12262e; }
+.t-camp { color: #ffd166; font-weight: bold; }
+.t-sign { color: #e8a33d; font-weight: bold; }
+.t-item { color: #ffd166; font-weight: bold; }
+.t-relic { color: #ffe066; font-weight: bold; background: #33270a; }
+.t-shrine { color: #b388ff; font-weight: bold; }
+.t-shrine-lit { color: #e0b3ff; font-weight: bold; background: #2a1440; }
+.t-player { color: #ffffff; font-weight: bold; background: #7a5a12; }
+.t-wolf { color: #c9a227; font-weight: bold; }
+.t-eagle { color: #d8d8d8; font-weight: bold; }
+.t-beast { color: #ff5a5a; font-weight: bold; background: #3a0d0d; }
+.dim { opacity: 0.55; }
+
+.hint {
+  display: none;
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #2a1f08;
+  border: 1px solid #7a5a12;
+  color: #ffd166;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #2a2f3d;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.panel.keys { color: var(--dim); font-size: 12px; }
+.panel.keys b { color: var(--ink); }
+
+.logwrap {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  border-top: 1px solid #2a2f3d;
+  padding-top: 6px;
+}
+.loglabel { font-size: 11px; letter-spacing: 2px; color: var(--accent); flex: 0 0 auto; padding-top: 2px; }
+.log { font-size: 12.5px; line-height: 1.6; color: #b9b3a4; min-height: 84px; }
+.log div:last-child { color: #f0e6cc; }
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 9, 0.82);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.card {
+  max-width: 640px;
+  background: #141824;
+  border: 1px solid var(--accent);
+  padding: 28px 34px;
+  text-align: center;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.card h1 { letter-spacing: 3px; font-size: 26px; margin: 0 0 10px; color: #f0e6cc; }
+.card.win { border-color: var(--green); }
+.card.win h1 { color: #a8d89a; }
+.card.dead { border-color: var(--red); }
+.card.dead h1 { color: #ff8a8a; }
+.card .tag { color: var(--dim); }
+.card .go { color: var(--accent); }
+.card .dim2 { color: var(--dim); font-size: 13px; }
+
+.credits {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #4b5563;
+  text-align: center;
+}
+
+.selftest {
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #9aa3b2;
+  margin-top: 8px;
+}
